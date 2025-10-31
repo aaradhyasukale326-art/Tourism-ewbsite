@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konkan Tourism & Specialties</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: #00695c;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    section {
+      padding: 20px;
+    }
+    h2 {
+      color: #00695c;
+    }
+    /* .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    } */
+
+    
+    .card {
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      height: 150px;
+      object-fit: cover;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #ff9800;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: 0;
+      border-radius: 8px;
+    }
+    select {
+      padding: 8px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .beach-section {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+}
+
+.beach-section h2 {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columns */
+  grid-auto-rows: auto;
+  gap: 5px;
+  justify-items: center;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  height:100%;
+  max-height:300;
+  /* optional: limits card width */
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* ✅ Force all images to be same size */
+.card img {
+  width: 100%;
+  height: 200px; /* same height for all */
+  object-fit: cover; /* crop image neatly to fit box */
+  display: block;
+}
+
+.card h3 {
+  margin: 10px 0;
+  color: #2c3e50;
+  text-align: center;
+}
+
+/* 📱 Responsive layout for small screens */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr; /* 1 column on phones */
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Konkan Tourism & Specialties</h1>
+  <p>Explore beautiful Konkan – Taste, Stay & Travel</p>
+</header>
+
+<!-- <section class="beach-section">
+  <h2>🌴 Welcome to Diveagar</h2>
+
+  <div class="grid">
+    <div class="card">
+      <a href="https://youtu.be/kXcftT4EtxA?si=QHWOEYF_eb7vTfK9" target="_blank">
+        <img src="https://i.ytimg.com/vi/hGhy6TCjdtU/hq720.jpg" alt="Diveagar Beach">
+        <h3>Diveagar Beach</h3>
+      </a>
+    </div>
+
+    <div class="card">
+      <a href="https://youtube.com/shorts/p4oRl5l6bFY?si=m7crcO1czqtoceWS" target="_blank">
+        <img src="data:image/jpeg;base64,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" alt="Kondivali Beach"> 
+        <h3>Kondivali Beach</h3>
+      </a>
+    </div>
+
+    <div class="card">
+      <a href="https://youtu.be/KyPzbYjfLMs?si=97_y6PbGYkJwf5wj" target="_blank">
+        <img src="https://res.cloudinary.com/dyiffrkzh/image/upload/v1696075037/bbj/lgcli4vg6kv5jkrvdnpz.jpg" alt="Velas Beach">
+        <h3>Velas Beach</h3>
+      </a>
+    </div>
+
+    <div class="card">
+      <a href="https://youtube.com/shorts/V2V2UyoZwY8?si=YFySiRBLaT-RFZTI" target="_blank">
+        <img src="kelshi.jpg" alt="Kelshi Beach">
+        <h3>Kelshi Beach</h3>
+      </a>
+    </div>
+  </div>
+</section> -->
+
+      <section class="popular" id="destination">
+        <div class="container">
+
+          <p class="section-subtitle">Uncover place</p>
+
+          <h2 class="h2 section-title">Popular destination</h2>
+
+          <p class="section-text">
+            Fusce hic augue velit wisi quibusdam pariatur, iusto primis, nec nemo, rutrum. Vestibulum cumque laudantium.
+            Sit ornare
+            mollitia tenetur, aptent.
+          </p>
+
+          <ul class="popular-list">
+
+            <li>
+              <div class="popular-card">
+                <a href="Diveagar.html">
+
+                  <figure class="card-img">
+                    <img src="https://i.ytimg.com/vi/hGhy6TCjdtU/hq720.jpg" alt="San miguel, italy" loading="lazy">
+                  </figure>
+
+                  <a href="https://youtu.be/kXcftT4EtxA?si=QHWOEYF_eb7vTfK9" target="_blank">
+        <img src="https://i.ytimg.com/vi/hGhy6TCjdtU/hq720.jpg" alt="Diveagar Beach">
+
+                  <div class="card-content">
+
+                    <div class="card-rating">
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                    </div>
+
+                    <p class="card-subtitle">
+                      <a href="Diveagar.html">Kokan</a>
+                    </p>
+
+                    <h3 class="h3 card-title">
+                      <a href="Diveagar.html">Diveagar</a>
+                    </h3>
+
+                    <p class="card-text">
+                      Fusce hic augue velit wisi ips quibusdam pariatur, iusto.
+                    </p>
+
+                  </div>
+
+              </div>
+              </a>
+            </li>
+
+            <li>
+              <div class="popular-card">
+                <a href="Diveagar.html">
+
+                  <figure class="card-img">
+                    <img src="https://i.ytimg.com/vi/hGhy6TCjdtU/hq720.jpg" alt="San miguel, italy" loading="lazy">
+                  </figure>
+
+                  <div class="card-content">
+
+                    <div class="card-rating">
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                    </div>
+
+                    <p class="card-subtitle">
+                      <a href="Diveagar.html">Kokan</a>
+                    </p>
+
+                    <h3 class="h3 card-title">
+                      <a href="Diveagar.html">Diveagar</a>
+                    </h3>
+
+                    <p class="card-text">
+                      Fusce hic augue velit wisi ips quibusdam pariatur, iusto.
+                    </p>
+
+                  </div>
+
+              </div>
+              </a>
+            </li>
+
+                        <li>
+              <div class="popular-card">
+                <a href="Diveagar.html">
+
+                  <figure class="card-img">
+                    <img src="https://i.ytimg.com/vi/hGhy6TCjdtU/hq720.jpg" alt="San miguel, italy" loading="lazy">
+                  </figure>
+
+                  <div class="card-content">
+
+                    <div class="card-rating">
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                    </div>
+
+                    <p class="card-subtitle">
+                      <a href="Diveagar.html">Kokan</a>
+                    </p>
+
+                    <h3 class="h3 card-title">
+                      <a href="Diveagar.html">Diveagar</a>
+                    </h3>
+
+                    <p class="card-text">
+                      Fusce hic augue velit wisi ips quibusdam pariatur, iusto.
+                    </p>
+
+                  </div>
+
+              </div>
+              </a>
+            </li>
+
+                        <li>
+              <div class="popular-card">
+                <a href="Diveagar.html">
+
+                  <figure class="card-img">
+                    <img src="https://i.ytimg.com/vi/hGhy6TCjdtU/hq720.jpg" alt="San miguel, italy" loading="lazy">
+                  </figure>
+
+                  <div class="card-content">
+
+                    <div class="card-rating">
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                      <ion-icon name="star"></ion-icon>
+                    </div>
+
+                    <p class="card-subtitle">
+                      <a href="Diveagar.html">Kokan</a>
+                    </p>
+
+                    <h3 class="h3 card-title">
+                      <a href="Diveagar.html">Diveagar</a>
+                    </h3>
+
+                    <p class="card-text">
+                      Fusce hic augue velit wisi ips quibusdam pariatur, iusto.
+                    </p>
+
+                  </div>
+
+              </div>
+              </a>
+            </li>
+
+
+
+
+          </ul>
+
+          <button class="btn btn-primary">More destintion</button>
+
+        </div>
+      </section>
+
+<section>
+  <h2></h2>
+  
+  <div class="grid">
+    <div class="card"> <a href="" class="btn">
+  <img src="" alt="">
+      <h3></h3>
+      <p></p>
+     Buy Now</a>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>Activities to do in Diveagar</h2>
+
+    <div class="grid">
+    <div class="card"> <a href="https://www.universaladventures.in/tours/water-sports-in-diveagar-beach" class="btn">
+  <img src="https://explorersgroup.in/web/wp-content/uploads/2014/03/Costal_Adventure.jpg" alt="Water sports">
+      <h3>Water sports</h3>Visit Now</a>
+    </div>
+    </div>
+</section>
+
+<section>
+  <h2>🏨 Rooms & Lodges in </h2>
+<div class="grid">
+    <div class="card">
+<a href="https://aathang.in/" class="btn">
+<img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/324724009.jpg?k=b76a763e0f47bfa5c0675e29f475ec284787e8ad8c8a96ec30a97b908bdb9629&o=" alt="Athang Staycation">
+      <h3>Athang Staycation</h3>Book Now</a>
+</div>
+
+<div class="card">
+<a href="https://www.vitshotels.com/select-casuarina-diveagar/" class="btn">
+<img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/543403055.jpg?k=fcffe062cc781708e910db2a9d0095fd62316dd649492687da645b9cd70fd6d4&o=" alt="VITS Select Casuarina Diveagar">
+      <h3>VITS Select Casuarina Diveagar</h3>Book Now</a>
+</div>
+
+<div class="card">
+<a href="https://www.diveagarhotels.com/sandcastle-cottages-2-ac-wifi-smarttv-parking.en.html" class="btn">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmObTAOaixgug939GPTwJnYnwK531VeiMUrA&s" alt="Sandcastle Cottages">
+      <h3>Sandcastle Cottages</h3>Book Now</a>
+</div>
+<div class="card">
+<a href="https://www.booking.com/hotel/in/savali-resort.en-gb.html?aid=1610687&label=diveagar-r%2A2PZb0UsT3f2br%2At5Q3wAS513276691325%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-311470553486%3Alp9146248%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfpWGnRw6lOGgfEoJVv7zYo&sid=175bdff64f75be8a374617e6233f0cd7&dest_id=172585&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=5&hpos=5&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1761547698&srpvid=fed62fb57a0d029f&type=total&ucfs=1&" class="btn">
+<img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/698344025.jpg?k=ac474fab53201faaa10c7aa204d520d921b5cb5b321c2bd1ba2947adb9fa621d&o=" alt="Savali Resort">
+      <h3>Savali Resort</h3>Book Now</a>
+</div>
+
+<div class="card">
+<a href="https://exoticabeachretreats.com/" class="btn">
+<img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/369440083.jpg?k=c26bf406c196fc29a4c8ee464f4f9666c9a72456922d2268cf55594dc401c81c&o=" alt="Exotica Beach Retreats ">
+      <h3>Exotica Beach Retreats</h3>Book Now</a>
+</div>
+
+<div class="card">
+<a href="https://www.booking.com/hotel/in/redstone-hills-diveagar.en-gb.html?aid=1610687&label=diveagar-r%2A2PZb0UsT3f2br%2At5Q3wAS513276691325%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-311470553486%3Alp9146248%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfpWGnRw6lOGgfEoJVv7zYo&sid=175bdff64f75be8a374617e6233f0cd7&dest_id=172585&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=7&hpos=7&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1761547873&srpvid=df5e2ff59e1c00ea&type=total&ucfs=1&" class="btn">
+<img src="https://cf.bstatic.com/xdata/images/hotel/max500/345386545.jpg?k=3085a336baa079add688252c01ea66a01b810c6c9e6b8ba5e42f026d07f63044&o=" alt="Redstone Hills">
+      <h3>Redstone Hills</h3>Book Now</a>
+</div>
+
+<div class="card">
+<a href="https://www.diveagarhotels.co.in/diveagar-hotels/shree-swami-samarth-beach-resort-diveagar" class="btn">
+<img src="https://www.diveagarhotels.co.in/photo_gallery/1258/Shree%20Swami%20Samarth%20Beach%20Resort-2.webp" alt="Shree Swami Samarth Resort">
+      <h3>Shree Swami Samarth Resort</h3>Book Now</a>
+</div>
+
+<div class="card">
+<a href="https://www.booking.com/hotel/in/aavad-homestay.en-gb.html?aid=1610687&label=diveagar-r%2A2PZb0UsT3f2br%2At5Q3wAS513276691325%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-311470553486%3Alp9146248%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfpWGnRw6lOGgfEoJVv7zYo&sid=175bdff64f75be8a374617e6233f0cd7&dest_id=172585&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=27&hpos=3&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1761548186&srpvid=96f330b6da02016f&type=total&ucfs=1&" class="btn">
+<img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/728554903.jpg?k=ac911f2750652b1ff5c774804cf0fd98be7a3908bc8d7aa53e2ed10b2df1faad&o=" alt="Aavad Homestay">
+      <h3>Aavad Homestay</h3>Book Now</a>
+</div>
+
+<div class="card">
+<a href="" class="btn">
+<img src="" alt="">
+      <h3></h3>Book Now</a>
+</div>
+
+<div class="card">
+<a href="" class="btn">
+<img src="" alt="">
+      <h3></h3>Book Now</a>
+</div>
+    </section>
+</div>
+
+
+<section>
+  <h2>🗺️ Find Your Route</h2>
+  <p>Enter your destination in Google Maps below:</p>
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3026067.5606586294!2d72.5!3d16.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcfdc9c48b9ed69%3A0x2c093d3e0d9c1d3a!2sKonkan%20region!5e0!3m2!1sen!2sin!4v1706525148000" 
+    allowfullscreen="">
+  </iframe>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
